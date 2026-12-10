@@ -5,7 +5,7 @@
   "appVersion": 2,
   "update": {
     "manifestUrl": "https://raw.githubusercontent.com/rohanvillager-pixel/mesbg-legends-builder/main/data2024-legends.update.json",
-    "contentVersion": "2026.12.09.00-legends-1.2.1-twp-1.0-wotr-1.1"
+    "contentVersion": "2026.12.10.01-legends-1.2.1-twp-1.0-wotr-1.1"
   },
   "disallowMultipleFactions": true,
   "colors": {
@@ -2170,7 +2170,7 @@
         "pattern": "two-handed|mattock",
         "exclude": "^(exchange|swap|replace)\\b.*\\b(two-handed|mattock)\\b.*\\b(for|with)\\b",
         "effects": {
-          "duelMod": -1,
+          "duelModUnlessTop": -1,
           "woundMod": 1
         }
       }
@@ -47882,7 +47882,8 @@
       {
         "name": "Noldorin Daggers",
         "definition": "These are Elven hand weapons, which Erestor may also use as Elven throwing weapons. Erestor may re-roll To Wound rolls of a natural 1 when making Strikes or when making Shooting Attacks with these weapons.",
-        "tag": "Active"
+        "tag": "Active",
+        "type": "throwingWeapon"
       },
       {
         "name": "Helmingas",
