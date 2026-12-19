@@ -5,7 +5,7 @@
   "appVersion": 2,
   "update": {
     "manifestUrl": "https://raw.githubusercontent.com/rohanvillager-pixel/mesbg-legends-builder/main/data2024-legends.update.json",
-    "contentVersion": "2026.12.10.01-legends-1.2.1-twp-1.0-wotr-1.1"
+    "contentVersion": "2026.12.18.00-legends-1.2.1-twp-1.0-wotr-1.1"
   },
   "disallowMultipleFactions": true,
   "colors": {
@@ -2173,8 +2173,46 @@
           "duelModUnlessTop": -1,
           "woundMod": 1
         }
+      },
+      {
+        "label": "Cavalry",
+        "pattern": "^cavalry$|\\bhorse\\b|^(fell |wild )?warg$",
+        "exclude": "^(exchange|swap|replace)\\b.*\\b(horse|warg)\\b.*\\b(for|with)\\b",
+        "properties": [
+          "unitType",
+          "wargear"
+        ],
+        "effects": {
+          "cavalry": true
+        }
+      },
+      {
+        "label": "Monster",
+        "pattern": "^monster$",
+        "properties": [
+          "unitType"
+        ],
+        "effects": {
+          "monster": true,
+          "supporterStrikesOnKill": 1
+        }
+      },
+      {
+        "label": "Poisoned Attacks",
+        "pattern": "^poisoned attacks( \\((fangs|claws|bite)\\))?$",
+        "properties": [
+          "specialRules"
+        ],
+        "effects": {
+          "woundRerollUpTo": 1
+        }
       }
     ],
+    "charge": {
+      "extraAttacks": 1,
+      "knockDown": true,
+      "knockDownStrikeDice": 2
+    },
     "heroes": {
       "fateSave": 4
     }
@@ -51228,6 +51266,7 @@
       },
       {
         "name": "Warrior of the Dragon Cult",
+        "tag": "Passive",
         "definition": "This model may only be included in the Warband of a **Black Dragon Hero**. Additionally, whilst within 3\" of a **Black Dragon Hero**, this model gains a bonus of +1 to their Fight Value."
       },
       {
